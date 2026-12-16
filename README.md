@@ -1,15 +1,15 @@
 # DroneBundle MCP Server
 
-Connect Claude or ChatGPT to your [DroneBundle](https://dronebundle.com) workspace and ask about your drone operation in plain language. Projects, jobs, flights, pilots, equipment, maintenance, safety, clients and invoices, all from one chat.
+Connect Claude, ChatGPT, Claude Code, Cursor or VS Code to your [DroneBundle](https://dronebundle.com) workspace. Ask about your drone operation in plain language, and have the assistant do the work: create jobs, assign pilots, update statuses, record flights and log incidents. Projects, jobs, flights, pilots, equipment, maintenance, safety, clients and invoices, all from one chat.
 
-The server is hosted by DroneBundle and is **read-only**. It signs in with your own DroneBundle account, sees only what that account can see, and can never create, edit or delete anything.
+The server is hosted by DroneBundle. It signs in with your own DroneBundle account, sees and changes only what that account can, and your assistant asks you before each change.
 
 | | |
 |---|---|
 | **Server URL** | `https://api.dronebundle.com/v1/mcp` |
 | **Transport** | Streamable HTTP |
 | **Sign-in** | OAuth with your DroneBundle account (email and password, or Continue with Google) |
-| **Access** | Read-only, 60 tools |
+| **Tools** | 84: 66 that look things up and 18 that make changes |
 | **Plans** | Included on every DroneBundle plan |
 
 There is nothing to install and no keys to copy. You add the server URL to your assistant, sign in, and approve.
@@ -20,10 +20,12 @@ DroneBundle is operations software for commercial drone teams. It keeps client p
 
 ## Connect Claude
 
-1. In Claude, open **Settings > Connectors** and choose **Add custom connector**.
-2. Name it `DroneBundle` and paste `https://api.dronebundle.com/v1/mcp` as the URL.
-3. Click **Connect**. A DroneBundle sign-in page opens.
-4. Sign in with your DroneBundle account and approve the connection.
+DroneBundle is listed in [Claude's connector directory](https://claude.ai/directory/dronebundle).
+
+1. Open [DroneBundle in Claude's directory](https://claude.ai/directory/dronebundle) and add it.
+2. Sign in with your DroneBundle account and approve the connection.
+
+You can also add it by address: in Claude's connector settings, choose **Add custom connector** and paste `https://api.dronebundle.com/v1/mcp`.
 
 ## Connect ChatGPT
 
@@ -31,6 +33,42 @@ DroneBundle is listed in [ChatGPT's app directory](https://chatgpt.com/plugins/p
 
 1. Open the [DroneBundle app in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6a9ad2da2cec8191b217961781bec648) and click **Connect**.
 2. Sign in with your DroneBundle account and approve the connection.
+
+## Connect Claude Code
+
+```bash
+claude mcp add --transport http dronebundle https://api.dronebundle.com/v1/mcp
+```
+
+Then type `/mcp` in Claude Code, pick `dronebundle` and sign in when your browser opens.
+
+## Connect Cursor
+
+Add the server to `~/.cursor/mcp.json`, then sign in when Cursor asks.
+
+```json
+{
+  "mcpServers": {
+    "dronebundle": { "url": "https://api.dronebundle.com/v1/mcp" }
+  }
+}
+```
+
+## Connect VS Code
+
+With GitHub Copilot, add the server to `.mcp.json` in your project folder, or to `~/.copilot/mcp-config.json` to use it in every project, then sign in when VS Code asks.
+
+```json
+{
+  "mcpServers": {
+    "dronebundle": { "type": "http", "url": "https://api.dronebundle.com/v1/mcp" }
+  }
+}
+```
+
+## Other MCP clients
+
+Any client that supports remote MCP servers over Streamable HTTP with OAuth sign-in can connect with `https://api.dronebundle.com/v1/mcp`. It registers itself automatically (dynamic client registration), so there is no client ID to set up.
 
 ## What you can ask
 
@@ -43,13 +81,25 @@ DroneBundle is listed in [ChatGPT's app directory](https://chatgpt.com/plugins/p
 - Show me the high and critical safety risks.
 - What is the weather at the North Roof job site right now?
 
+## What you can have it do
+
+- Create a weekly roof inspection job in the Riverside project, starting Monday.
+- Assign Sam and Alex to Friday's bridge survey.
+- Mark the 6am flight as not flown because of weather.
+- Move the Harbor project to In Progress.
+- Report a safety incident: hard landing at the north site, no injuries.
+- Post in the Riverside project discussion that the client approved the flight plan.
+- Add a jobs by status chart to the Overview dashboard.
+
 ## Tools
 
-Every tool is read-only and marked `readOnlyHint: true`.
+### Look things up
+
+These tools only read, and are marked `readOnlyHint: true`.
 
 | Area | Tools |
 |---|---|
-| Workspace | `workspace_overview`, `search`, `recent_activity`, `workspace_filter_options`, `workspace_storage` |
+| Workspace | `workspace_overview`, `search`, `recent_activity`, `workspace_filter_options`, `workspace_storage`, `list_statuses` |
 | Projects and jobs | `list_projects`, `get_project`, `get_project_access`, `get_project_discussion`, `list_jobs`, `get_job` |
 | Flights | `list_flights`, `get_flight`, `list_flight_reports`, `list_flight_approvals`, `list_approved_flights` |
 | Pilots and scheduling | `list_pilots`, `get_pilot`, `get_pilot_assignments`, `get_pilot_availability`, `get_shift_presets`, `get_pilot_shift_plan`, `get_shift_coverage` |
@@ -57,16 +107,31 @@ Every tool is read-only and marked `readOnlyHint: true`.
 | Equipment and maintenance | `list_equipment`, `get_equipment`, `list_assigned_equipment`, `get_equipment_assignments`, `maintenance_overview`, `list_maintenance_schedules`, `get_maintenance_schedule`, `list_maintenance_records`, `get_maintenance_record` |
 | Safety | `list_risks`, `get_risk`, `list_incidents`, `get_incident`, `safety_audit_overview`, `list_audits`, `get_audit` |
 | Drone maps | `list_scans`, `get_scan` |
-| Clients and CRM | `list_client_companies`, `get_client_company`, `get_client_company_access`, `list_clients`, `get_client`, `list_deals`, `get_deal`, `get_deal_activity`, `crm_stats` |
+| Clients and CRM | `list_client_companies`, `get_client_company`, `get_client_company_access`, `list_clients`, `get_client`, `get_company`, `list_deals`, `get_deal`, `crm_stats` |
 | Invoices | `list_invoices`, `get_invoice` |
 | Documents and files | `list_documents`, `get_document`, `list_project_files`, `list_job_files` |
-| Weather | `get_weather`, `list_job_weather_locations` |
+| Dashboards | `get_dashboards`, `run_dashboard_query` |
+| Weather and airspace | `get_weather`, `list_job_weather_locations`, `check_airspace` |
+| Help Center | `list_help_articles`, `read_help_article` |
+
+### Make changes
+
+These tools are marked `readOnlyHint: false`, so your assistant asks you before running them.
+
+| Area | Tools |
+|---|---|
+| Projects | `create_project`, `update_project_details`, `update_project_status`, `archive_project`, `park_project`, `star_project`, `post_project_message`, `export_project` |
+| Jobs | `create_job`, `update_job_details`, `update_job_status`, `update_job_equipment`, `assign_pilots_to_job` |
+| Flights | `record_flight_outcome`, `review_flight` |
+| Safety | `log_incident`, `create_risk` |
+| Dashboards | `edit_dashboard` |
 
 ## Access and security
 
-- **Read-only.** The server has no tools that create, edit or delete records.
-- **Signs in as you.** Your assistant gets exactly the access your DroneBundle account has, in the workspace you approve.
-- **Admins and project managers.** Workspace admins and project managers can connect an assistant.
+- **Signs in as you.** Your assistant gets exactly the access your DroneBundle account has, in the workspace you approve. A change runs with your permissions, the same as if you made it in DroneBundle.
+- **Asks before changes.** Tools that change something are marked as such, and your assistant asks you before each one. Some assistants let you always allow a tool; check its settings if you want to approve every change.
+- **No deletes.** No tool deletes records, and archiving a project can be undone.
+- **Admins and project managers.** Workspace admins and project managers can connect an assistant. A custom role can connect if it is given access, and then only gets the tools its permissions allow.
 - **No shared keys.** Each connection uses its own sign-in, and you can disconnect it at any time from your assistant or from DroneBundle.
 
 ## Links

@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.dronebundle/mcp",
   "title": "DroneBundle",
-  "description": "Ask about your drone operation: projects, jobs, flights, pilots, maintenance and safety. Read-only.",
-  "version": "1.0.0",
+  "description": "Run your drone operation from chat: look up and update projects, jobs, flights, pilots and safety.",
+  "version": "1.1.0",
   "websiteUrl": "https://dronebundle.com/ai-connectors",
   "repository": {
     "url": "https://github.com/DroneBundle/dronebundle-mcp",
@@ -13,7 +13,9 @@
     {
       "src": "https://dronebundle.com/favicon.png",
       "mimeType": "image/png",
-      "sizes": ["512x512"]
+      "sizes": [
+        "512x512"
+      ]
     }
   ],
   "remotes": [
