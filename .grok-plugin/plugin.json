@@ -1,0 +1,14 @@
+{
+  "name": "dronebundle",
+  "version": "1.1.0",
+  "description": "DroneBundle for Grok Build via the hosted DroneBundle MCP server at api.dronebundle.com. Run your drone operation from chat: projects, jobs, flights, pilots, equipment, maintenance and safety. Sign in with your DroneBundle account on first connect.",
+  "author": {
+    "name": "DroneBundle",
+    "url": "https://dronebundle.com"
+  },
+  "homepage": "https://dronebundle.com/ai-connectors",
+  "repository": "https://github.com/DroneBundle/dronebundle-mcp",
+  "license": "MIT",
+  "keywords": ["dronebundle", "drone bundle", "dronebundle mcp", "dronebundle jobs", "dronebundle flights"],
+  "logo": "assets/logo-plate.svg"
+}
