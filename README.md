@@ -1,6 +1,6 @@
 # DroneBundle MCP Server
 
-Connect Claude, ChatGPT, Claude Code, Cursor or VS Code to your [DroneBundle](https://dronebundle.com) workspace. Ask about your drone operation in plain language, and have the assistant do the work: create jobs, assign pilots, update statuses, record flights and log incidents. Projects, jobs, flights, pilots, equipment, maintenance, safety, clients and invoices, all from one chat.
+Connect Claude, ChatGPT, Claude Code, Gemini CLI, Cursor or VS Code to your [DroneBundle](https://dronebundle.com) workspace. Ask about your drone operation in plain language, and have the assistant do the work: create jobs, assign pilots, update statuses, record flights and log incidents. Projects, jobs, flights, pilots, equipment, maintenance, safety, clients and invoices, all from one chat.
 
 The server is hosted by DroneBundle. It signs in with your own DroneBundle account, sees and changes only what that account can, and your assistant asks you before each change.
 
@@ -41,6 +41,14 @@ claude mcp add --transport http dronebundle https://api.dronebundle.com/v1/mcp
 ```
 
 Then type `/mcp` in Claude Code, pick `dronebundle` and sign in when your browser opens.
+
+## Connect Gemini CLI
+
+```bash
+gemini extensions install https://github.com/DroneBundle/dronebundle-mcp
+```
+
+Then sign in when Gemini CLI opens your browser.
 
 ## Connect Cursor
 
@@ -134,6 +142,10 @@ These tools are marked `readOnlyHint: false`, so your assistant asks you before 
 - **Admins and project managers.** Workspace admins and project managers can connect an assistant. A custom role can connect if it is given access, and then only gets the tools its permissions allow.
 - **No shared keys.** Each connection uses its own sign-in, and you can disconnect it at any time from your assistant or from DroneBundle.
 
+## Free airspace check
+
+[DroneBundle Airspace](https://github.com/DroneBundle/dronebundle-airspace-mcp) is a separate, free MCP server with no sign-in that tells any assistant whether a drone can fly at a place. This server already includes the same `check_airspace` tool.
+
 ## Links
 
 - [DroneBundle](https://dronebundle.com)
@@ -141,5 +153,6 @@ These tools are marked `readOnlyHint: false`, so your assistant asks you before 
 - [Drone MCP server guide](https://dronebundle.com/blog/drone-mcp-server)
 - [Privacy policy](https://dronebundle.com/privacy)
 - [Support](https://dronebundle.com/support)
+- Listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=com.dronebundle/mcp) as `com.dronebundle/mcp` and on [Glama](https://glama.ai/mcp/connectors/com.dronebundle/mcp)
 
 This repository documents the hosted server. The server itself runs on DroneBundle's infrastructure.

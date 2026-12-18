@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "dronebundle": { "type": "http", "url": "https://api.dronebundle.com/v1/mcp" }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "dronebundle",
+  "version": "1.1.0",
+  "description": "Run your drone operation from chat: projects, jobs, flights, pilots, equipment and safety.",
+  "mcpServers": {
+    "dronebundle": {
+      "httpUrl": "https://api.dronebundle.com/v1/mcp",
+      "oauth": { "enabled": true }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "dronebundle",
+  "description": "Run your drone operation from chat: projects, jobs, flights, pilots, equipment and safety.",
+  "version": "1.1.0",
+  "author": {
+    "name": "DroneBundle"
+  },
+  "homepage": "https://dronebundle.com/ai-connectors",
+  "repository": "https://github.com/DroneBundle/dronebundle-mcp",
+  "license": "MIT",
+  "keywords": [
+    "drones",
+    "drone operations",
+    "uav",
+    "fleet management",
+    "pilot scheduling",
+    "flight logs"
+  ],
+  "logo": "assets/logo.png",
+  "mcpServers": "./.mcp.json"
+}
