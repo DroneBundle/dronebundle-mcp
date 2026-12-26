@@ -9,7 +9,7 @@ The server is hosted by DroneBundle. It signs in with your own DroneBundle accou
 | **Server URL** | `https://api.dronebundle.com/v1/mcp` |
 | **Transport** | Streamable HTTP |
 | **Sign-in** | OAuth with your DroneBundle account (email and password, or Continue with Google) |
-| **Tools** | 84: 66 that look things up and 18 that make changes |
+| **Tools** | 89: 66 that look things up and 23 that make changes |
 | **Plans** | Included on every DroneBundle plan |
 
 There is nothing to install and no keys to copy. You add the server URL to your assistant, sign in, and approve.
@@ -131,6 +131,7 @@ These tools are marked `readOnlyHint: false`, so your assistant asks you before 
 | Projects | `create_project`, `update_project_details`, `update_project_status`, `archive_project`, `park_project`, `star_project`, `post_project_message`, `export_project` |
 | Jobs | `create_job`, `update_job_details`, `update_job_status`, `update_job_equipment`, `assign_pilots_to_job` |
 | Flights | `record_flight_outcome`, `review_flight` |
+| Equipment and maintenance | `create_equipment`, `assign_equipment_to_pilots`, `retire_equipment`, `report_equipment_problem`, `log_maintenance` |
 | Safety | `log_incident`, `create_risk` |
 | Dashboards | `edit_dashboard` |
 
@@ -140,6 +141,7 @@ These tools are marked `readOnlyHint: false`, so your assistant asks you before 
 - **Asks before changes.** Tools that change something are marked as such, and your assistant asks you before each one. Some assistants let you always allow a tool; check its settings if you want to approve every change.
 - **No deletes.** No tool deletes records, and archiving a project can be undone.
 - **Admins and project managers.** Workspace admins and project managers can connect an assistant. A custom role can connect if it is given access, and then only gets the tools its permissions allow.
+- **Talks to DroneBundle only.** Your assistant sends what each tool needs to `api.dronebundle.com`. No DroneBundle code runs on your computer.
 - **No shared keys.** Each connection uses its own sign-in, and you can disconnect it at any time from your assistant or from DroneBundle.
 
 ## Free airspace check

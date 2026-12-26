@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dronebundle",
+  "version": "1.1.0",
+  "description": "Run your drone operation from chat: projects, jobs, flights, pilots, equipment and safety.",
+  "author": {
+    "name": "DroneBundle",
+    "email": "contact@dronebundle.com",
+    "url": "https://dronebundle.com"
+  },
+  "homepage": "https://dronebundle.com/ai-connectors",
+  "repository": "https://github.com/DroneBundle/dronebundle-mcp",
+  "license": "MIT",
+  "keywords": [
+    "drones",
+    "drone operations",
+    "uav",
+    "fleet management",
+    "pilot scheduling",
+    "flight logs",
+    "field operations"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "dronebundle": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
+}
