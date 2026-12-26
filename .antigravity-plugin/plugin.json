@@ -1,0 +1,30 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "dronebundle",
+  "displayName": "DroneBundle",
+  "version": "1.1.0",
+  "description": "Run your drone operation from chat: create jobs, assign pilots, log flight outcomes, and keep projects, equipment, maintenance and safety up to date.",
+  "author": {
+    "name": "DroneBundle",
+    "email": "contact@dronebundle.com",
+    "url": "https://dronebundle.com"
+  },
+  "homepage": "https://dronebundle.com/ai-connectors",
+  "repository": "https://github.com/DroneBundle/dronebundle-mcp",
+  "license": "MIT",
+  "keywords": [
+    "drones",
+    "drone operations",
+    "uav",
+    "fleet management",
+    "pilot scheduling",
+    "flight logs",
+    "field operations"
+  ],
+  "logo": "assets/logo-plate.png",
+  "suggestedPrompts": [
+    "Which active jobs don't have a pilot assigned?",
+    "Which flights are scheduled this week, and who is flying them?",
+    "Summarize equipment maintenance and call out anything overdue."
+  ]
+}
