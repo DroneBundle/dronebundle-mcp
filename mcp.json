@@ -4,6 +4,10 @@
     "dronebundle": {
       "type": "streamable-http",
       "url": "https://api.dronebundle.com/v1/mcp"
+    },
+    "dronebundle-airspace": {
+      "type": "streamable-http",
+      "url": "https://api.dronebundle.com/v1/airspace/mcp"
     }
   }
 }
